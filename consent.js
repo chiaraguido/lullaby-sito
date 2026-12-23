@@ -1,0 +1,58 @@
+/* Lullaby — cookie notice + Pinterest tag (loads only after "Accept") */
+(function () {
+  var TAG_ID = '2613520689856';
+  var KEY = 'lullaby_consent'; // 'yes' | 'no'
+  var me = document.currentScript;
+  var event = me && me.getAttribute('data-event'); // e.g. "checkout" on thanks.html
+
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function loadPinterest() {
+    if (window.pintrk) return;
+    !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+    pintrk('load', TAG_ID);
+    pintrk('page');
+    pintrk('track', 'pagevisit');
+    if (event === 'checkout') {
+      pintrk('track', 'checkout', { value: 19, currency: 'EUR', order_quantity: 1 });
+    }
+  }
+
+  function banner() {
+    if (document.getElementById('lb-cookie')) return;
+    var css = document.createElement('style');
+    css.textContent =
+      '#lb-cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;z-index:50;' +
+      'background:#FFFDFA;border:1px solid #E6D6CC;border-radius:12px;box-shadow:0 6px 24px rgba(27,42,74,.12);' +
+      'padding:14px 16px;font:14px/1.45 "Quattrocento Sans",system-ui,sans-serif;color:#2B2B2B;' +
+      'display:flex;gap:12px;align-items:center;flex-wrap:wrap}' +
+      '#lb-cookie p{margin:0;flex:1 1 260px}' +
+      '#lb-cookie button{font:700 14px "Quattrocento Sans",system-ui,sans-serif;border-radius:8px;padding:8px 14px;cursor:pointer}' +
+      '#lb-yes{background:#1B2A4A;color:#FBF6F1;border:1px solid #1B2A4A}' +
+      '#lb-no{background:transparent;color:#1B2A4A;border:1px solid #E6D6CC}';
+    document.head.appendChild(css);
+    var d = document.createElement('div');
+    d.id = 'lb-cookie';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-label', 'Cookies');
+    d.innerHTML =
+      '<p>We use one cookie from Pinterest to see which Pins bring visitors here. Nothing else, and only if you agree.</p>' +
+      '<button id="lb-no" type="button">No thanks</button>' +
+      '<button id="lb-yes" type="button">Accept</button>';
+    document.body.appendChild(d);
+    document.getElementById('lb-yes').onclick = function () { set('yes'); d.remove(); loadPinterest(); };
+    document.getElementById('lb-no').onclick = function () { set('no'); d.remove(); };
+  }
+
+  // Footer link "Cookies" (any element with data-cookie-settings) reopens the choice
+  window.lullabyCookies = function () { try { localStorage.removeItem(KEY); } catch (e) {} banner(); };
+
+  function start() {
+    var c = get();
+    if (c === 'yes') loadPinterest();
+    else if (c !== 'no') banner();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
