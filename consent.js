@@ -15,7 +15,7 @@
     pintrk('page');
     pintrk('track', 'pagevisit');
     if (event === 'checkout') {
-      pintrk('track', 'checkout', { value: 19, currency: 'EUR', order_quantity: 1 });
+      pintrk('track', 'checkout', { value: /[?&]p=pro/.test(location.search) ? 29 : 19, currency: 'EUR', order_quantity: 1 });
     }
   }
 
