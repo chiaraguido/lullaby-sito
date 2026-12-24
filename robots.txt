@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lullaby.100tak.com/sitemap.xml
