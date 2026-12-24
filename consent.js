@@ -19,6 +19,7 @@
     }
   }
 
+  var IT = /^it/i.test(document.documentElement.lang || '');
   function banner() {
     if (document.getElementById('lb-cookie')) return;
     var css = document.createElement('style');
@@ -37,9 +38,9 @@
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Cookies');
     d.innerHTML =
-      '<p>We use one cookie from Pinterest to see which Pins bring visitors here. Nothing else, and only if you agree.</p>' +
-      '<button id="lb-no" type="button">No thanks</button>' +
-      '<button id="lb-yes" type="button">Accept</button>';
+      (IT ? '<p>Usiamo un solo cookie, di Pinterest, per vedere quali Pin portano qui i visitatori. Nient’altro, e solo se vuoi.</p>' : '<p>We use one cookie from Pinterest to see which Pins bring visitors here. Nothing else, and only if you agree.</p>') +
+      '<button id="lb-no" type="button">' + (IT ? 'No, grazie' : 'No thanks') + '</button>' +
+      '<button id="lb-yes" type="button">' + (IT ? 'Va bene' : 'Accept') + '</button>';
     document.body.appendChild(d);
     document.getElementById('lb-yes').onclick = function () { set('yes'); d.remove(); loadPinterest(); };
     document.getElementById('lb-no').onclick = function () { set('no'); d.remove(); };
