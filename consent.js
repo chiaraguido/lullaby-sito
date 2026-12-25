@@ -9,6 +9,16 @@
   s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', '{"token": "d4ed9062fbe64706a89704c7bbe4abb9"}');
   document.head.appendChild(s);
+  /* clic su Compra: nel contatore compaiono come pagina /click/compra-19/... o /click/compra-29/... */
+  var qui = location.href;
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('a[href*="buy.stripe.com/"]');
+    if (!l || !W.__cfBeacon || e.defaultPrevented) return;
+    try { qui = location.href; history.pushState(null, '', '/click/compra-' + (l.href.indexOf('4gMaEW') > 0 ? '29' : '19') + location.pathname); } catch (x) { return; }
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || l.target === '_blank') { setTimeout(function () { history.replaceState(null, '', qui); }, 400); return; }
+    e.preventDefault();
+    setTimeout(function () { history.replaceState(null, '', qui); location.href = l.href; }, 350);
+  });
 })();
 (function () {
   var TAG_ID = '2613520689856';
