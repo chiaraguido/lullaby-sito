@@ -14,7 +14,7 @@
   document.addEventListener('click', function (e) {
     var l = e.target.closest && e.target.closest('a[href*="buy.stripe.com/"]');
     if (!l || !W.__cfBeacon || e.defaultPrevented) return;
-    try { qui = location.href; history.pushState(null, '', '/click/compra-' + (l.href.indexOf('4gMaEW') > 0 ? '29' : '19') + location.pathname); } catch (x) { return; }
+    try { qui = location.href; history.pushState(null, '', '/click/compra-' + (/4gMaEW|14AeVc/.test(l.href) ? '29' : '19') + location.pathname); } catch (x) { return; }
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || l.target === '_blank') { setTimeout(function () { history.replaceState(null, '', qui); }, 400); return; }
     e.preventDefault();
     setTimeout(function () { history.replaceState(null, '', qui); location.href = l.href; }, 350);
@@ -36,7 +36,7 @@
     pintrk('page');
     pintrk('track', 'pagevisit');
     if (event === 'checkout') {
-      pintrk('track', 'checkout', { value: /[?&]p=pro/.test(location.search) ? 29 : 19, currency: 'EUR', order_quantity: 1 });
+      pintrk('track', 'checkout', { value: /^\/ph\//.test(location.pathname) ? (/[?&]p=pro/.test(location.search) ? 299 : 199) : /[?&]p=pro/.test(location.search) ? 29 : 19, currency: /^\/ph\//.test(location.pathname) ? 'PHP' : 'EUR', order_quantity: 1 });
     }
   }
 
