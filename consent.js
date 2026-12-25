@@ -1,4 +1,15 @@
 /* Lullaby — cookie notice + Pinterest tag (loads only after "Accept") */
+/* Contatore visite Cloudflare: senza cookie. Le visite di Guido non contano: aprire una volta ?me=1 su ogni suo dispositivo (?me=0 per tornare a contare). */
+(function () {
+  var W = window, me = /[?&]me=([01])/.exec(location.search);
+  try { if (me) { if (me[1] === '1') localStorage.setItem('lullaby_me', '1'); else localStorage.removeItem('lullaby_me'); } if (localStorage.getItem('lullaby_me')) return; } catch (e) {}
+  if (location.hostname !== 'lullaby.100tak.com' || W.__lbcf) return;
+  W.__lbcf = 1;
+  var s = document.createElement('script');
+  s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "d4ed9062fbe64706a89704c7bbe4abb9"}');
+  document.head.appendChild(s);
+})();
 (function () {
   var TAG_ID = '2613520689856';
   var KEY = 'lullaby_consent'; // 'yes' | 'no'
