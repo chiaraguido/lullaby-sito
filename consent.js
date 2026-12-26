@@ -22,14 +22,28 @@
 })();
 (function () {
   var TAG_ID = '2613520689856';
-  var KEY = 'lullaby_consent'; // 'yes' | 'no'
+  var PH = /^\/ph\//.test(location.pathname); // Filippine: anche il tag Google (campagna Google Ads), quindi consenso a parte
+  var KEY = PH ? 'lullaby_consent_ph' : 'lullaby_consent'; // 'yes' | 'no'
   var me = document.currentScript;
   var event = me && me.getAttribute('data-event'); // e.g. "checkout" on thanks.html
 
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
+  function loadGoogle() {
+    if (!PH || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); }; // arguments, mai un array
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', analytics_storage: 'granted', ad_personalization: 'denied' });
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WH75SV6Q';
+    document.head.appendChild(s);
+  }
+
   function loadPinterest() {
+    loadGoogle();
     if (window.pintrk) return;
     !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
     pintrk('load', TAG_ID);
