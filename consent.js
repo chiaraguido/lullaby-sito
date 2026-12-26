@@ -23,7 +23,9 @@
 (function () {
   var TAG_ID = '2613520689856';
   var PH = /^\/ph\//.test(location.pathname); // Filippine: anche il tag Google (campagna Google Ads), quindi consenso a parte
-  var KEY = PH ? 'lullaby_consent_ph' : 'lullaby_consent'; // 'yes' | 'no'
+  var EN = /^\/((index|pro|free)\.html|kakeibo-spreadsheet\/.*|money-tips\/.*)?$/.test(location.pathname); // pagine inglesi: anche il tag Google (campagna Sudafrica)
+  try { if (/^\/thanks(\.html)?$/.test(location.pathname) && localStorage.getItem('lullaby_consent_en')) EN = true; } catch (e) {} // grazie: solo per chi ha gia' scelto nelle pagine inglesi
+  var KEY = PH ? 'lullaby_consent_ph' : EN ? 'lullaby_consent_en' : 'lullaby_consent'; // 'yes' | 'no'
   var me = document.currentScript;
   var event = me && me.getAttribute('data-event'); // e.g. "checkout" on thanks.html
 
@@ -31,7 +33,7 @@
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
   function loadGoogle() {
-    if (!PH || window.gtag) return;
+    if (!(PH || EN) || window.gtag) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); }; // arguments, mai un array
     gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', analytics_storage: 'granted', ad_personalization: 'denied' });
@@ -56,6 +58,7 @@
 
   var IT = /^it/i.test(document.documentElement.lang || '');
   var T = window.LULLABY_COOKIE || (IT ? ['Usiamo un solo cookie, di Pinterest, per vedere quali Pin portano qui i visitatori. Nient’altro, e solo se vuoi.', 'No, grazie', 'Va bene'] : ['We use one cookie from Pinterest to see which Pins bring visitors here. Nothing else, and only if you agree.', 'No thanks', 'Accept']);
+  if (EN) T = ['We use cookies from Pinterest and Google to see which Pins or ads bring visitors here. Nothing else, and only if you agree.', 'No thanks', 'Accept'];
   function banner() {
     if (document.getElementById('lb-cookie')) return;
     var css = document.createElement('style');
