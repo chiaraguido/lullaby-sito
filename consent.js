@@ -93,3 +93,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+/* Avviso sulle mail: solo dove c'è un pulsante d'acquisto */
+(function () {
+  function vai() { if (!document.querySelector('a[href*="buy.stripe.com/"]')) return; var s = document.createElement('script'); s.src = '/mail.js'; document.body.appendChild(s); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vai); else vai();
+})();
