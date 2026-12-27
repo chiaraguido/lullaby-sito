@@ -78,6 +78,7 @@
   }
 
   function loadPinterest() {
+    if (IO) return; // 27/12/2026: dispositivi nostri: niente a Pinterest, Google Ads, Analytics, Clarity (le prove d'acquisto non sono clienti)
     loadGoogle();
     loadClarity();
     acquisto();
