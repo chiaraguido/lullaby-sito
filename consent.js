@@ -22,7 +22,7 @@
 })();
 (function () {
   var TAG_ID = '2613520689856';
-  var ADS = /^\/(ph|pt-br)\//.test(location.pathname) || /^\/((index|pro|free|thanks)(\.html)?|kakeibo-spreadsheet\/.*|money-tips\/.*)?$/.test(location.pathname); // tag Google Ads: Filippine e pagine inglesi (campagne), come prima
+  var ADS = /^\/(ph|pt-br|ja)\//.test(location.pathname) || /^\/((index|pro|free|thanks)(\.html)?|kakeibo-spreadsheet\/.*|money-tips\/.*)?$/.test(location.pathname); // tag Google Ads: Filippine e pagine inglesi (campagne), come prima
   var KEY = 'lullaby_consent_2'; // 'yes' | 'no'. 26/12/2026: scelta nuova, perche' ora ci sono anche Analytics e Clarity
   var IO = false; try { IO = !!localStorage.getItem('lullaby_me'); } catch (e) {} // dispositivi nostri (?me=1): niente statistiche
   var me = document.currentScript;
@@ -57,7 +57,7 @@
   }
   /* Analytics e Clarity: clic su Compra e acquisto */
   function pro(u) { return /4gMaEW|14AeVc|5kQ7sK/.test(u) || /[?&]p=pro/.test(u); }
-  function prezzi() { return /^\/ph\//.test(location.pathname) ? [199, 299, 'PHP'] : /^\/pt-br\//.test(location.pathname) ? [47.9, 69.9, 'BRL'] : [19, 29, 'EUR']; } // base, Pro, moneta
+  function prezzi() { return /^\/ph\//.test(location.pathname) ? [199, 299, 'PHP'] : /^\/pt-br\//.test(location.pathname) ? [47.9, 69.9, 'BRL'] : /^\/ja\/(index\.html|thanks\.html)?$/.test(location.pathname) ? [500, 500, 'JPY'] : [19, 29, 'EUR']; } // base, Pro, moneta
   function voce(p) { var z = prezzi(); return { currency: z[2], value: p ? z[1] : z[0], items: [{ item_id: p ? 'pro' : 'sheet', item_name: p ? 'Lullaby Pro' : 'Lullaby Sheet', item_variant: document.documentElement.lang || 'en' }] }; }
   function segna(nome, dati) {
     if (IO || get() !== 'yes') return;
