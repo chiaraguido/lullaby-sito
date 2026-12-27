@@ -1,5 +1,5 @@
 /* Lullaby — cookie notice + Pinterest, Google (Analytics, Ads), Microsoft Clarity (all load only after "Accept") */
-/* Contatore visite Cloudflare: senza cookie. Le visite di Guido non contano: aprire una volta ?me=1 su ogni suo dispositivo (?me=0 per tornare a contare). */
+/* Contatore visite Cloudflare: senza cookie. Le nostre visite non contano: aprire una volta ?me=1 su ogni suo dispositivo (?me=0 per tornare a contare). */
 (function () {
   var W = window, me = /[?&]me=([01])/.exec(location.search);
   try { if (me) { if (me[1] === '1') localStorage.setItem('lullaby_me', '1'); else localStorage.removeItem('lullaby_me'); } if (localStorage.getItem('lullaby_me')) return; } catch (e) {}
@@ -24,7 +24,7 @@
   var TAG_ID = '2613520689856';
   var ADS = /^\/ph\//.test(location.pathname) || /^\/((index|pro|free|thanks)(\.html)?|kakeibo-spreadsheet\/.*|money-tips\/.*)?$/.test(location.pathname); // tag Google Ads: Filippine e pagine inglesi (campagne), come prima
   var KEY = 'lullaby_consent_2'; // 'yes' | 'no'. 26/12/2026: scelta nuova, perche' ora ci sono anche Analytics e Clarity
-  var IO = false; try { IO = !!localStorage.getItem('lullaby_me'); } catch (e) {} // dispositivi di Guido (?me=1): niente statistiche
+  var IO = false; try { IO = !!localStorage.getItem('lullaby_me'); } catch (e) {} // dispositivi nostri (?me=1): niente statistiche
   var me = document.currentScript;
   var event = me && me.getAttribute('data-event'); // e.g. "checkout" on thanks.html
 
