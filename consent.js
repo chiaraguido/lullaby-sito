@@ -14,7 +14,7 @@
   document.addEventListener('click', function (e) {
     var l = e.target.closest && e.target.closest('a[href*="buy.stripe.com/"]');
     if (!l || !W.__cfBeacon || e.defaultPrevented) return;
-    try { qui = location.href; history.pushState(null, '', '/click/compra-' + (/4gMaEW|14AeVc/.test(l.href) ? '29' : '19') + location.pathname); } catch (x) { return; }
+    try { qui = location.href; history.pushState(null, '', '/click/compra-' + (/4gMaEW|14AeVc|5kQ7sK/.test(l.href) ? '29' : '19') + location.pathname); } catch (x) { return; }
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || l.target === '_blank') { setTimeout(function () { history.replaceState(null, '', qui); }, 400); return; }
     e.preventDefault();
     setTimeout(function () { history.replaceState(null, '', qui); location.href = l.href; }, 350);
@@ -22,7 +22,7 @@
 })();
 (function () {
   var TAG_ID = '2613520689856';
-  var ADS = /^\/ph\//.test(location.pathname) || /^\/((index|pro|free|thanks)(\.html)?|kakeibo-spreadsheet\/.*|money-tips\/.*)?$/.test(location.pathname); // tag Google Ads: Filippine e pagine inglesi (campagne), come prima
+  var ADS = /^\/(ph|pt-br)\//.test(location.pathname) || /^\/((index|pro|free|thanks)(\.html)?|kakeibo-spreadsheet\/.*|money-tips\/.*)?$/.test(location.pathname); // tag Google Ads: Filippine e pagine inglesi (campagne), come prima
   var KEY = 'lullaby_consent_2'; // 'yes' | 'no'. 26/12/2026: scelta nuova, perche' ora ci sono anche Analytics e Clarity
   var IO = false; try { IO = !!localStorage.getItem('lullaby_me'); } catch (e) {} // dispositivi nostri (?me=1): niente statistiche
   var me = document.currentScript;
@@ -56,8 +56,9 @@
     document.head.appendChild(s);
   }
   /* Analytics e Clarity: clic su Compra e acquisto */
-  function pro(u) { return /4gMaEW|14AeVc/.test(u) || /[?&]p=pro/.test(u); }
-  function voce(p) { var ph = /^\/ph\//.test(location.pathname); return { currency: ph ? 'PHP' : 'EUR', value: ph ? (p ? 299 : 199) : (p ? 29 : 19), items: [{ item_id: p ? 'pro' : 'sheet', item_name: p ? 'Lullaby Pro' : 'Lullaby Sheet', item_variant: document.documentElement.lang || 'en' }] }; }
+  function pro(u) { return /4gMaEW|14AeVc|5kQ7sK/.test(u) || /[?&]p=pro/.test(u); }
+  function prezzi() { return /^\/ph\//.test(location.pathname) ? [199, 299, 'PHP'] : /^\/pt-br\//.test(location.pathname) ? [47.9, 69.9, 'BRL'] : [19, 29, 'EUR']; } // base, Pro, moneta
+  function voce(p) { var z = prezzi(); return { currency: z[2], value: p ? z[1] : z[0], items: [{ item_id: p ? 'pro' : 'sheet', item_name: p ? 'Lullaby Pro' : 'Lullaby Sheet', item_variant: document.documentElement.lang || 'en' }] }; }
   function segna(nome, dati) {
     if (IO || get() !== 'yes') return;
     dati.send_to = 'G-GBN9JJEBV5'; // solo Analytics: le conversioni di Google Ads restano com'erano
@@ -86,7 +87,7 @@
     pintrk('page');
     pintrk('track', 'pagevisit');
     if (event === 'checkout') {
-      pintrk('track', 'checkout', { value: /^\/ph\//.test(location.pathname) ? (/[?&]p=pro/.test(location.search) ? 299 : 199) : /[?&]p=pro/.test(location.search) ? 29 : 19, currency: /^\/ph\//.test(location.pathname) ? 'PHP' : 'EUR', order_quantity: 1 });
+      pintrk('track', 'checkout', { value: prezzi()[/[?&]p=pro/.test(location.search) ? 1 : 0], currency: prezzi()[2], order_quantity: 1 });
     }
   }
 
