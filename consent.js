@@ -9,12 +9,12 @@
   s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', '{"token": "d4ed9062fbe64706a89704c7bbe4abb9"}');
   document.head.appendChild(s);
-  /* clic su Compra: nel contatore compaiono come pagina /click/compra-19/... o /click/compra-29/... */
+  /* clic su Compra (e sulla striscia dell'app, /click/app/): nel contatore compaiono come pagina /click/compra-19/... o /click/compra-29/... */
   var qui = location.href;
   document.addEventListener('click', function (e) {
-    var l = e.target.closest && e.target.closest('a[href*="buy.stripe.com/"]');
+    var l = e.target.closest && e.target.closest('a[href*="buy.stripe.com/"],a#app');
     if (!l || !W.__cfBeacon || e.defaultPrevented) return;
-    try { qui = location.href; history.pushState(null, '', '/click/compra-' + (/4gMaEW|14AeVc|5kQ7sK/.test(l.href) ? '29' : '19') + location.pathname); } catch (x) { return; }
+    try { qui = location.href; history.pushState(null, '', '/click/' + (l.id === 'app' ? 'app' : 'compra-' + (/4gMaEW|14AeVc|5kQ7sK/.test(l.href) ? '29' : '19')) + location.pathname); } catch (x) { return; }
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || l.target === '_blank') { setTimeout(function () { history.replaceState(null, '', qui); }, 400); return; }
     e.preventDefault();
     setTimeout(function () { history.replaceState(null, '', qui); location.href = l.href; }, 350);
