@@ -9,12 +9,12 @@
   s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', '{"token": "d4ed9062fbe64706a89704c7bbe4abb9"}');
   document.head.appendChild(s);
-  /* clic su Compra (e sulla striscia dell'app, /click/app/): nel contatore compaiono come pagina /click/compra-19/... o /click/compra-29/... */
+  /* clic su Compra (e sulla striscia dell'app, /click/app/): nel contatore compaiono come pagina /click/compra-base/... o /click/compra-pro/... (fino al 31/12/2026: compra-19 e compra-29) */
   var qui = location.href;
   document.addEventListener('click', function (e) {
     var l = e.target.closest && e.target.closest('a[href*="buy.stripe.com/"],a#app');
     if (!l || !W.__cfBeacon || e.defaultPrevented) return;
-    try { qui = location.href; history.pushState(null, '', '/click/' + (l.id === 'app' ? 'app' : 'compra-' + (/4gMaEW|14AeVc|5kQ7sK/.test(l.href) ? '29' : '19')) + location.pathname); } catch (x) { return; }
+    try { qui = location.href; history.pushState(null, '', '/click/' + (l.id === 'app' ? 'app' : 'compra-' + (/28E4gy|4gMaEW|14AeVc|5kQ7sK/.test(l.href) ? 'pro' : 'base')) + location.pathname); } catch (x) { return; }
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || l.target === '_blank') { setTimeout(function () { history.replaceState(null, '', qui); }, 400); return; }
     e.preventDefault();
     setTimeout(function () { history.replaceState(null, '', qui); location.href = l.href; }, 350);
@@ -56,8 +56,8 @@
     document.head.appendChild(s);
   }
   /* Analytics e Clarity: clic su Compra e acquisto */
-  function pro(u) { return /4gMaEW|14AeVc|5kQ7sK/.test(u) || /[?&]p=pro/.test(u); }
-  function prezzi() { return /^\/ph\//.test(location.pathname) ? [199, 299, 'PHP'] : /^\/pt-br\//.test(location.pathname) ? [47.9, 69.9, 'BRL'] : /^\/ja\/(index\.html|thanks\.html)?$/.test(location.pathname) ? [500, 500, 'JPY'] : [19, 29, 'EUR']; } // base, Pro, moneta
+  function pro(u) { return /28E4gy|4gMaEW|14AeVc|5kQ7sK/.test(u) || /[?&]p=pro/.test(u); }
+  function prezzi() { return /^\/ph\//.test(location.pathname) ? [199, 299, 'PHP'] : /^\/pt-br\//.test(location.pathname) ? [47.9, 69.9, 'BRL'] : /^\/ja\/(index\.html|thanks\.html)?$/.test(location.pathname) ? [500, 500, 'JPY'] : [9, 14, 'EUR']; } // base, Pro, moneta
   function voce(p) { var z = prezzi(); return { currency: z[2], value: p ? z[1] : z[0], items: [{ item_id: p ? 'pro' : 'sheet', item_name: p ? 'Lullaby Pro' : 'Lullaby Sheet', item_variant: document.documentElement.lang || 'en' }] }; }
   function segna(nome, dati) {
     if (IO || get() !== 'yes') return;
