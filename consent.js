@@ -138,3 +138,5 @@
   function vai() { if (!document.querySelector('a[href*="buy.stripe.com/"]')) return; var s = document.createElement('script'); s.src = '/mail.js'; document.body.appendChild(s); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vai); else vai();
 })();
+/* letture degli articoli del blog: solo somme, senza cookie (Guido, 02/01/2027) */
+(function () { if (!/\/money-tips\//.test(location.pathname) || location.hostname !== 'lullaby.100tak.com') return; window.__lq = location.search; var s = document.createElement('script'); s.defer = true; s.src = '/leggi.js?1'; document.head.appendChild(s); })();
